@@ -43,30 +43,32 @@ systemctl --user status claude-rc@calculo-custom.service
 
 ```bash
 # Ver status
-systemctl --user status claude-rc@calculo-custom.service
+systemctl --user status claude-rcp@calculo.service
 
 # Reiniciar (se necessário)
-systemctl --user restart claude-rc@calculo-custom.service
+systemctl --user restart claude-rcp@calculo.service
 
 # Parar (vai reiniciar automaticamente em 30s)
-systemctl --user stop claude-rc@calculo-custom.service
+systemctl --user stop claude-rcp@calculo.service
 
-# Ver logs
-journalctl --user -u claude-rc@calculo-custom.service -f
+# Ver logs em tempo real
+journalctl --user -u claude-rcp@calculo.service -f
 ```
 
 ### Estrutura de Inicialização
 
-**Link simbólico:**
-- `~/.config/systemd/user/default.target.wants/claude-rc@calculo-custom.service` → `/etc/systemd/user/claude-rc@calculo-custom.service`
+**Arquivo de serviço:**
+- `~/.config/systemd/user/claude-rcp@calculo.service` → Configuração específica do projeto
+- Base: `/home/ukstin/iac-homelab/uk-host/claude-remote/claude-rcp@.service` (template)
 
 **Wrapper script:**
-- `~/.local/bin/claude-calculo-rc` → Gerencia workspace trust e inicia o serviço
+- `~/.local/bin/claude-calculo-rc` → Gerencia workspace trust e inicia remote control
 
 **Comportamento:**
 - Reinicia automaticamente se cair (a cada 30 segundos)
-- Válida workspace trust automaticamente
+- Valida workspace trust automaticamente
 - Roda com permissões do usuário
+- Funciona como os demais projetos (financeiro-aws, iac-homelab, etc)
 
 ## Como Usar Este Projeto
 
@@ -75,6 +77,22 @@ Este é um projeto educacional onde você interage com o Claude como um professo
 - "Aula 1 de Pré-Cálculo: Revise funções básicas"
 - "Me dê exercícios sobre derivadas"
 - "Explique limites com exemplos práticos"
+
+## ⚡ Criando Novos Projetos com Remote Control Automático
+
+**Para próximos projetos**, use o script automático em vez de fazer manualmente:
+
+```bash
+/home/ukstin/iac-homelab/uk-host/claude-remote/new-project.sh <nome-do-projeto>
+```
+
+Este script:
+✅ Cria `~/projects/<nome>` com git
+✅ Habilita `claude-rcp@<nome>` automaticamente
+✅ Faz todo o setup de Remote Control 24/7
+✅ Valida workspace trust
+
+(Este projeto foi criado manualmente, mas segue o mesmo padrão)
 
 ## Instruções Específicas do Projeto
 
