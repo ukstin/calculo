@@ -1,0 +1,16 @@
+{
+  "allowlist": [
+    {
+      "action": "bash",
+      "commands": ["git", "npm", "yarn", "python", "node"]
+    },
+    {
+      "action": "read",
+      "patterns": ["**/*.js", "**/*.ts", "**/*.tsx", "**/*.json", "**/*.md", "**/*.py"]
+    },
+    {
+      "action": "write",
+      "patterns": ["src/**/*", "tests/**/*", "docs/**/*"]
+    }
+  ]
+}
